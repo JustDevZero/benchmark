@@ -1,0 +1,13 @@
+services:
+  ab:
+    build: .
+    image: black-pearl-benchmark:latest
+    # host networking so `ab` can hit http://localhost:<port> targets
+    # (e.g. a dev server running directly on the host) as well as any
+    # remote https:// URL. Override with NETWORK_MODE if needed.
+    network_mode: "${NETWORK_MODE:-host}"
+    volumes:
+      - ./scripts:/work/scripts:ro
+      - ./results:/work/results
+      - ./urls.txt:/work/urls.txt:ro
+    working_dir: /work
